@@ -8,6 +8,7 @@ use Aerni\SocialLinks\Channels\GitHub;
 use Aerni\SocialLinks\Channels\Instagram;
 use Aerni\SocialLinks\Channels\LinkedIn;
 use Aerni\SocialLinks\Channels\Mail;
+use Aerni\SocialLinks\Channels\Mastodon;
 use Aerni\SocialLinks\Channels\Pinterest;
 use Aerni\SocialLinks\Channels\Telegram;
 use Aerni\SocialLinks\Channels\Twitter;
@@ -24,6 +25,7 @@ class ChannelRegistry
         Instagram::class,
         LinkedIn::class,
         Mail::class,
+        Mastodon::class,
         Pinterest::class,
         Telegram::class,
         Twitter::class,
