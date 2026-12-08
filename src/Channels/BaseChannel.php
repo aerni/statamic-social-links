@@ -17,6 +17,8 @@ abstract class BaseChannel implements Arrayable
 
     protected bool $encodeShareUrlQuery = true;
 
+    protected bool $shareUrlFragment = false;
+
     public function __construct()
     {
         $this->params = collect();
@@ -81,7 +83,13 @@ abstract class BaseChannel implements Arrayable
             $query = urldecode($query);
         }
 
-        return $query ? "{$baseUrl}?{$query}" : null;
+        if (! $query) {
+            return null;
+        }
+
+        $separator = $this->shareUrlFragment ? '#' : '?';
+
+        return "{$baseUrl}{$separator}{$query}";
     }
 
     protected function profileBaseUrl(): ?string
