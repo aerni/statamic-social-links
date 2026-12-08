@@ -13,7 +13,7 @@ composer require aerni/social-links
 ## Supported Channels
 
 This addon supports the following social channels:
-`Facebook`, `GitHub`, `Instagram`, `LinkedIn`, `Mail`, `Pinterest`, `Telegram`, `Twitter`, `Vimeo`, `WhatsApp`, `Xing`, `YouTube`
+`Facebook`, `GitHub`, `Instagram`, `LinkedIn`, `Mail`, `Mastodon`, `Pinterest`, `Telegram`, `Twitter`, `Vimeo`, `WhatsApp`, `Xing`, `YouTube`
 
 ***
 
@@ -83,6 +83,13 @@ The `url` will be placed in the body of the email by default. You can customize 
 ```antlers
 {{ social:mail:share body="I want to share this great site with you: {permalink}" }}
 ```
+
+#### Mastodon
+
+| Name | Description | Usage |
+|------|-------------|-------|
+| `url` | The URL of the page to share | Optional
+| `text` | The text of your post | Optional
 
 #### Pinterest
 
@@ -179,9 +186,9 @@ To support profile links, set the `$profileBaseUrl` property. The profile URL is
 ```php
 use Aerni\SocialLinks\Channels\BaseChannel;
 
-class Mastodon extends BaseChannel
+class Bluesky extends BaseChannel
 {
-    protected string $profileBaseUrl = 'https://mastodon.social';
+    protected string $profileBaseUrl = 'https://bsky.app/profile';
 }
 ```
 
@@ -194,6 +201,7 @@ To support share links, set the `$shareBaseUrl` property and override `shareUrlP
 | `$shareBaseUrl` | The base URL for share links. |
 | `shareUrlParams()` | Override this method to define the query parameters for the share URL. Must return an array. |
 | `$encodeShareUrlQuery` | Whether to URL-encode the share URL query string. Defaults to `true`. Set to `false` for channels like Mail that need raw URLs. |
+| `$shareUrlFragment` | Whether to put the share URL params in the fragment (`#`) instead of the query string (`?`). Defaults to `false`. |
 
 ```php
 use Aerni\SocialLinks\Channels\BaseChannel;
@@ -221,7 +229,7 @@ Publish the config file and add your channel class to the `channels` array in `c
 ```php
 return [
     'channels' => [
-        App\Channels\Mastodon::class,
+        App\Channels\Bluesky::class,
     ],
 ];
 ```
@@ -231,10 +239,10 @@ return [
 Register a channel from a service provider's `boot()` method:
 
 ```php
-use App\Channels\Mastodon;
+use App\Channels\Bluesky;
 
 public function boot(): void
 {
-    Mastodon::register();
+    Bluesky::register();
 }
 ```

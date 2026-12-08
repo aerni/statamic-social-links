@@ -36,7 +36,7 @@ it('registers channels from config', function () {
 
 it('finds all default channels', function () {
     $handles = collect([
-        'facebook', 'github', 'instagram', 'linkedin', 'mail',
+        'facebook', 'github', 'instagram', 'linkedin', 'mail', 'mastodon',
         'pinterest', 'telegram', 'twitter', 'vimeo', 'whatsapp',
         'xing', 'youtube',
     ]);

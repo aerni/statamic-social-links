@@ -5,6 +5,7 @@ use Aerni\SocialLinks\Channels\GitHub;
 use Aerni\SocialLinks\Channels\Instagram;
 use Aerni\SocialLinks\Channels\LinkedIn;
 use Aerni\SocialLinks\Channels\Mail;
+use Aerni\SocialLinks\Channels\Mastodon;
 use Aerni\SocialLinks\Channels\Pinterest;
 use Aerni\SocialLinks\Channels\Telegram;
 use Aerni\SocialLinks\Channels\Twitter;
@@ -81,6 +82,23 @@ it('generates a mail share url', function () {
     expect($url)->toStartWith('mailto:test@example.com')
         ->and($url)->toContain('subject=Hello World')
         ->and($url)->toContain('body=https://mysite.com');
+});
+
+it('generates a mastodon share url', function () {
+    $channel = (new Mastodon)->params(collect([
+        'text' => 'Check this out',
+        'url' => 'https://mysite.com',
+    ]));
+
+    expect($channel->shareUrl())->toBe('https://share.joinmastodon.org#text=Check+this+out');
+});
+
+it('falls back to the url for mastodon share text', function () {
+    $channel = (new Mastodon)->params(collect([
+        'url' => 'https://mysite.com',
+    ]));
+
+    expect($channel->shareUrl())->toBe('https://share.joinmastodon.org#text=https%3A%2F%2Fmysite.com');
 });
 
 it('generates a pinterest profile url', function () {
@@ -171,6 +189,7 @@ it('returns null for share on profile-only channels', function () {
 
 it('returns null for profile on share-only channels', function () {
     expect((new Mail)->profileUrl())->toBeNull();
+    expect((new Mastodon)->profileUrl())->toBeNull();
     expect((new Telegram)->profileUrl())->toBeNull();
     expect((new WhatsApp)->profileUrl())->toBeNull();
 });
