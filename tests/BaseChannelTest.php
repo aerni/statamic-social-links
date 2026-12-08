@@ -45,6 +45,12 @@ it('decodes share url query when encoding is disabled', function () {
     expect($channel->shareUrl())->toBe('https://share.example.com?url=https://mysite.com');
 });
 
+it('puts share url params in the fragment when enabled', function () {
+    $channel = (new FragmentShareChannel)->params(collect(['text' => 'Hello world']));
+
+    expect($channel->shareUrl())->toBe('https://share.example.com#text=Hello+world');
+});
+
 it('allows overriding the profile base url method', function () {
     $channel = (new DynamicProfileChannel)->params(collect([
         'type' => 'org',
@@ -139,6 +145,20 @@ class DecodedShareChannel extends BaseChannel
     {
         return [
             'url' => $this->params->get('url'),
+        ];
+    }
+}
+
+class FragmentShareChannel extends BaseChannel
+{
+    protected string $shareBaseUrl = 'https://share.example.com';
+
+    protected bool $shareUrlFragment = true;
+
+    protected function shareUrlParams(): array
+    {
+        return [
+            'text' => $this->params->get('text'),
         ];
     }
 }
